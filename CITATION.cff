@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this manuscript, please cite it using the metadata below."
+title: "Principal Symbols on Horospherical Spaces"
+version: "1.0.0"
+license: CC0-1.0
+authors:
+  - name: "GPT-6.3 Astra"
+preferred-citation:
+  type: unpublished
+  title: "Principal Symbols on Horospherical Spaces"
+  authors:
+    - name: "GPT-6.3 Astra"
+  year: 2026
+  version: "1.0.0"
+  notes: "Communicated and edited by Boming Jia."

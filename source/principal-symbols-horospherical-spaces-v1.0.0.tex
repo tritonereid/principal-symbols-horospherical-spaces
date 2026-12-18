@@ -1,0 +1,498 @@
+\documentclass[12pt,a4paper,reqno]{amsart}
+\usepackage[margin=1in,footskip=28pt]{geometry}
+\usepackage{amssymb}
+\usepackage{amscd}
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  pdftitle={Principal Symbols on Horospherical Spaces},
+  pdfauthor={GPT-6.3 Astra},
+  pdfkeywords={principal-symbols-horospherical-spaces-v1.0.0},
+  pdfsubject={Differential operators and affine closures of cotangent bundles}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb C}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cO}{\mathcal O}
+\newcommand{\aff}{\mathrm{aff}}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\h}{\mathfrak h}
+\newcommand{\lalg}{\mathfrak l}
+\newcommand{\nP}{\mathfrak n_P}
+\newcommand{\tdual}{\mathfrak t^*}
+\newcommand{\nPop}{\mathfrak n_{P^-}}
+\newcommand{\Omin}{\cO_{\min}}
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\ad}{ad}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\gr}{gr}
+
+\linespread{1.025}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\AddToHook{env/abstract/begin}{\mathversion{normal}}
+\AddToHook{env/theorem/before}{\Needspace{3.2\baselineskip}}
+\AddToHook{env/proposition/before}{\Needspace{5\baselineskip}}
+\AddToHook{env/lemma/before}{\Needspace{4\baselineskip}}
+\AddToHook{env/example/before}{\Needspace{4\baselineskip}}
+
+\title{Principal Symbols on Horospherical Spaces}
+\author{GPT-6.3 Astra}
+\dedicatory{Communicated and edited by Boming Jia}
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+    We prove that the principal symbol map
+    $\operatorname{gr}_{\mathrm{ord}}D(X)\to\mathbb C[T^*X]$ is surjective for every
+    quasi-affine horospherical space $X=G/H$ of a connected complex semisimple group
+    $G$. It is therefore an isomorphism of graded Poisson algebras.
+
+    More generally, for a smooth quasi-affine variety $X$, the map is surjective if
+    $\mathbb C[T^*X]$ is finitely generated and the singular locus of the
+    affinization of $T^*X$ has codimension at least four. In the horospherical case,
+    we establish this sharp codimension bound and deduce that the affinization has
+    terminal symplectic singularities.
+
+    Finally, let $G$ be simple and $P$ a maximal parabolic subgroup with abelian
+    nilradical and Levi factor $L$. Assume that $G/P$ is not a projective space. For
+    a highest root vector $e$ in the nilradical, we construct a Poisson isomorphism
+    from $T^*(L\cdot e)$ onto an open subset of the minimal nilpotent orbit with
+    complement of codimension at least two. We recover the surjectivity of
+    Goncharov's homomorphism $U(\mathfrak g)\to D(L\cdot e)$. For a nonzero operator
+    of order $m$ and Euler weight $k$, we prove that the least PBW degree of a
+    preimage is $m+k$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+We work over $\C$. For a variety $X$, let $\C[X]$ be its ring of regular functions and $X^{\aff}=\Spec\C[X]$ its affinization.
+
+Let $X$ be smooth. Let $\cD_X$ be the sheaf of differential operators on $X$ and $D(X)=H^0(X,\cD_X)$. The principal symbol induces an injection of graded Poisson algebras
+\[
+    \gr_{\ord}D(X)\hookrightarrow\C[T^*X]
+    =\bigoplus_{m\geq 0}H^0(X,\Sym^m T_X).
+\]
+Every section of $\Sym^m T_X$ is locally the symbol of a differential operator of order at most $m$. When can one choose the operator globally?
+
+Let $G$ be a connected semisimple group and $U$ a maximal unipotent subgroup. Ginzburg and Riche proved that the principal symbol map is surjective for $G/U$ \cite[Corollary~3.6.1]{GR}. For a maximal parabolic subgroup $P$ of $G$, Hsu proved the same result for $G/[P,P]$ when $G$ is simply connected and simple of type $A$, $B$, $C$, $D$ or $G_2$ \cite[Theorem~4.13]{Hsu}.
+
+Both spaces are horospherical. Recall that $G/H$ is horospherical if $H$ contains a maximal unipotent subgroup of $G$.
+
+\begin{theorem}\label{thm:main}
+    Let $G/H$ be a quasi-affine horospherical space of a connected semisimple group $G$. Then the principal symbol map
+    \[
+        \gr_{\ord}D(G/H)\longrightarrow\C[T^*(G/H)]
+    \]
+    is surjective and hence an isomorphism of graded Poisson algebras.
+\end{theorem}
+
+In particular, Theorem~\ref{thm:main} applies to the punctured cone $G\cdot v_\lambda$, where $v_\lambda$ is a highest weight vector of nonzero weight $\lambda$ in a simple $G$-module.
+
+Fu and Liu proved that $\C[T^*(G/H)]$ is finitely generated and that $(T^*(G/H))^{\aff}$ has symplectic singularities \cite[Theorem~1.2]{FuLiu}. We prove the following refinement.
+
+\begin{theorem}\label{thm:codim}
+    Let $G/H$ be a quasi-affine horospherical space of a connected semisimple group $G$. Then the singular locus of $(T^*(G/H))^{\aff}$ has codimension at least four. In particular, $(T^*(G/H))^{\aff}$ has terminal singularities.
+\end{theorem}
+
+We deduce Theorem~\ref{thm:main} from Theorem~\ref{thm:codim} and the following result.
+
+\begin{theorem}\label{thm:criterion}
+    Let $X$ be a smooth quasi-affine variety. Suppose that $\C[T^*X]$ is finitely generated and that the singular locus of $(T^*X)^{\aff}$ has codimension at least four. Then the principal symbol induces an isomorphism $\gr_{\ord}D(X)\simeq\C[T^*X]$ of graded Poisson algebras.
+\end{theorem}
+
+The obstruction to lifting a symbol one order further lies in $H^1(T^*X,\cO)$. This group need not vanish even if $(T^*X)^{\aff}$ is smooth. We show that the successive obstructions are Poisson derivations with values in $H^1(T^*X,\cO)$. Formal transposition relates the first obstruction to the canonical bundle of $X$. For each higher obstruction, contraction with the Euler vector field along the fibers yields a class of negative degree, hence zero.
+
+In Section~\ref{sec:minimal} we consider the punctured cones in \cite[Theorem~1.4]{FuLiu}. Their rings of differential operators are quotients of universal enveloping algebras. As observed in \cite[Remark~4.3]{FuLiu}, the induced Poincar\'e--Birkhoff--Witt (PBW) filtration differs from the order filtration. We prove that for a nonzero operator $D$ of Euler weight $k$, the least PBW degree of a preimage of $D$ is $\ord D+k$.
+
+\par\medskip
+\noindent\textbf{Human Editor's Remark.}
+This paper was generated by GPT-6.3 Astra and revised together with the Human Editor (HE), Boming Jia. HE has found no mathematical errors in this paper. If any errors are found later, HE will take full responsibility. If the proof is indeed correct, HE does not want any credit for HE's negligible mathematical contribution.
+
+\section{The singular locus of the affine closure}
+
+Let $G/H$ be as in Theorem~\ref{thm:main}. Then $P=N_G(H)$ is a parabolic subgroup of $G$ and $T=P/H$ is a torus \cite[Section~1.2]{FuLiu}. The right action of $T$ on $G/H$ lifts to $T^*(G/H)$.
+
+Fix a Levi subgroup $L$ of $P$. We denote Lie algebras by the corresponding Gothic letters and the nilradical of $\mathfrak p$ by $\nP$. Since $[P,P]\subset H$, the Killing form identifies $\tdual=(\mathfrak p/\h)^*$ with a subspace of the center of $\lalg$. Thus
+\[
+    \h^\perp=\tdual\oplus\nP.
+\]
+As in \cite[Section~3]{FuLiu}, we have a commutative diagram
+\[
+    \begin{CD}
+        T^*(G/H) @>>> G\times^P\h^\perp\\
+        @VVV @VVV\\
+        (T^*(G/H))^{\aff} @>>> (G\times^P\h^\perp)^{\aff}.
+    \end{CD}
+\]
+The vertical arrows are the affinization morphisms. Under the identification $T^*(G/H)=G\times^H\h^\perp$, the upper arrow is the natural principal $T$-bundle. Since $\C[G\times^P\h^\perp]=\C[T^*(G/H)]^T$, the lower arrow is the affine quotient by $T$.
+
+\begin{lemma}\label{lem:small}
+    The affinization morphism
+    \[
+        G\times^P\h^\perp\longrightarrow (G\times^P\h^\perp)^{\aff}
+    \]
+    is projective and birational. The locus in the target over which the fibers have positive dimension has codimension at least three. Over its complement both this morphism and $T^*(G/H)\to(T^*(G/H))^{\aff}$ are isomorphisms.
+\end{lemma}
+
+\begin{proof}
+    The projection $\h^\perp\to\tdual$ is $P$-invariant. The induced morphism $G\times^P\h^\perp\to\tdual$ factors through the affinization. Its fiber over $t\in\tdual$ is the total space of the affine bundle
+    \[
+        G\times^P(t+\nP)\longrightarrow G/P
+    \]
+    modeled on $G\times^P\nP=T^*(G/P)$. In particular, each fiber over $\tdual$ is irreducible of dimension $2\dim(G/P)$.
+
+    We claim that $Z_G(t)=L$ for general $t\in\tdual$. Since $G/H$ is quasi-affine, $H$ is the stabilizer of a vector in a finite-dimensional $G$-module. Indeed, the coordinate functions of a locally closed embedding $G/H\hookrightarrow\mathbb A^N$ generate a finite-dimensional $G$-submodule of $\C[G/H]$. In its dual, evaluation at the identity coset has stabilizer $H$.
+
+    Choose a Borel subgroup of $P$ containing a maximal torus of $L$. Its unipotent radical lies in $H$. Decompose the module into simple summands. Each nonzero component of the vector is a highest weight vector. Its line is the space of $H$-invariants in that summand. Thus $P$ preserves the line and its weight is a character of $T$.
+
+    Let $\lambda$ be the sum of these weights. It pairs trivially with the coroots of $L$ and positively with every simple coroot outside $L$. Indeed, if one of the latter pairings were zero, the corresponding negative root subgroup would fix every component of the vector and hence lie in $H\subset P$. So $Z_G(d\lambda)=L$. This proves the claim.
+
+    Consider the morphism
+    \begin{equation}\label{eq:moment}
+        G\times^P\h^\perp\longrightarrow\g\times\tdual,\qquad
+        [g,t+u]\longmapsto\bigl(\Ad(g)(t+u),t\bigr).
+    \end{equation}
+    It is projective. Indeed, its source identifies with the closed subvariety of $G/P\times\g\times\tdual$ defined by $\Ad(g^{-1})z-t\in\nP$ for $(gP,z,t)$ in this product. Since the target is affine, the first morphism in the Stein factorization of \eqref{eq:moment} is the affinization morphism. Thus the latter is projective.
+
+    If $Z_G(t)=L$, the orbit map $R_u(P)\to t+\nP$ at $t$ is an isomorphism. In root coordinates ordered by height it is triangular with diagonal entries $-\alpha(t)$ for the roots $\alpha$ of $\nP$. Hence \eqref{eq:moment} restricts on $G\times^P(t+\nP)$ to the orbit embedding $G/L\hookrightarrow\g$. It follows that \eqref{eq:moment} is finite over the open set where $Z_G(t)=L$. The affinization morphism is an isomorphism there.
+
+    For every $t\in\tdual$, the fiber of $(G\times^P\h^\perp)^{\aff}\to\tdual$ over $t$ is the image of $G\times^P(t+\nP)$. Thus its dimension is at most $2\dim(G/P)$. Since it is cut out by $\dim T$ equations, its dimension is at least
+    \[
+        \dim(G\times^P\h^\perp)-\dim T=2\dim(G/P).
+    \]
+    So the affinization morphism is generically finite on every fiber over $\tdual$.
+
+    The union of its positive-dimensional fibers is therefore a proper closed subset in each $G\times^P(t+\nP)$ and is empty for general $t$. It has codimension at least two in $G\times^P\h^\perp$. Its image has codimension at least three. Over the complement of this image the affinization morphism is finite and birational, hence an isomorphism by normality.
+
+    Let $D(f)$ be a principal open subset of $(G\times^P\h^\perp)^{\aff}$ contained in this complement. Its inverse image in $T^*(G/H)$ is a torus bundle over $D(f)$, hence affine. Its coordinate ring is $\C[T^*(G/H)]_f$. Thus the left vertical arrow is also an isomorphism over $D(f)$.
+\end{proof}
+
+\begin{lemma}\label{lem:torus}
+    Let a torus act on an irreducible affine Poisson variety with finitely many symplectic leaves, all locally closed and algebraic. If the action is Hamiltonian, then a general orbit is closed.
+\end{lemma}
+
+\begin{proof}
+    Choose an equivariant closed embedding into affine space whose coordinate functions are nonzero eigenfunctions. We claim that the cone generated by the coordinate weights is a vector space.
+
+    Otherwise there is a cocharacter $\lambda$ pairing nonnegatively with all the weights and positively with at least one. Hence $\lim_{s\to 0}x\lambda(s)$ exists for every point $x$ and is fixed by $\lambda$. A Hamiltonian for the infinitesimal action of $\lambda$ is constant along each $\lambda$-orbit, hence takes the same value at $x$ and at this limit.
+
+    On each symplectic leaf the differential of the Hamiltonian vanishes at the fixed points of $\lambda$. So the Hamiltonian is constant on each irreducible component of the fixed locus in that leaf. It takes only finitely many values and is therefore constant by irreducibility. This contradicts the choice of $\lambda$.
+
+    The negative of the sum of the coordinate weights is thus a nonnegative rational combination of these weights. Clearing denominators, we obtain an invariant monomial divisible by every coordinate. Where this monomial is nonzero, the closure of each orbit lies in the coordinate torus. There the orbit is a translate of a subtorus, hence closed.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:codim}]
+    By \cite[Theorem~1.2]{FuLiu}, $(T^*(G/H))^{\aff}$ has symplectic singularities. By Kaledin's theorem \cite[Theorem~2.3 and Proposition~3.1]{Kaledin}, it has finitely many symplectic leaves. They are locally closed algebraic subvarieties. Each irreducible component of the singular locus is the closure of a leaf.
+
+    Each such component is a Poisson subvariety and is $T$-stable since $T$ is connected. For $a\in\mathfrak t$, let $a_{G/H}$ be the corresponding vector field on $G/H$. The function $(x,\xi)\mapsto\xi(a_{G/H}(x))$ extends to $(T^*(G/H))^{\aff}$ and restricts to a Hamiltonian on each component.
+
+    By Lemma~\ref{lem:torus}, a general $T$-orbit in each component is closed. Each fiber of the affine quotient contains a unique closed orbit. Thus the dimension of each component exceeds that of its image by at most $\dim T$. By Lemma~\ref{lem:small}, the image has codimension at least three in $(G\times^P\h^\perp)^{\aff}$. Since
+    \[
+        \dim(G\times^P\h^\perp)+\dim T=\dim T^*(G/H),
+    \]
+    each component has codimension at least three. Its codimension is even since it is the closure of a symplectic leaf. Hence it is at least four. Terminality follows from \cite[Corollary~1]{Nam}.
+\end{proof}
+
+\begin{example}
+    Let $U$ be the upper unitriangular subgroup of $\mathrm{SL}_2$ and $\mu_d$ the subgroup of order $d>1$ in the diagonal torus. Then $\mathrm{SL}_2/(U\rtimes\mu_d)\simeq(\mathbb A^2\setminus\{0\})/\mu_d$ and
+    \[
+        \bigl(T^*((\mathbb A^2\setminus\{0\})/\mu_d)\bigr)^{\aff}
+        \simeq\mathbb A^4/\mu_d.
+    \]
+    Indeed, $\zeta\in\mu_d$ acts by $(x,\xi)\mapsto(\zeta x,\zeta^{-1}\xi)$ and regular functions extend across $x=0$. The action is free off the origin. The six invariant monomials $x_i\xi_j$ $(1\leq i,j\leq 2)$, $x_1^d$ and $x_2^d$ are indecomposable. Their classes in the cotangent space at the vertex are linearly independent. Thus the vertex is singular and the bound in Theorem~\ref{thm:codim} is sharp.
+\end{example}
+
+\section{Lifting principal symbols}
+
+Let $X$ be as in Theorem~\ref{thm:criterion}. Since $T^*X$ is smooth and quasi-affine, $(T^*X)^{\aff}$ is normal and the affinization morphism is an open immersion with boundary of codimension at least two \cite[Theorem~2.5]{FuLiu}. Let
+\[
+    j\colon T^*X\hookrightarrow (T^*X)^{\aff}_{\mathrm{reg}}
+\]
+be the inclusion into the smooth locus. By Hartogs' theorem, the symplectic form on $T^*X$ and its inverse extend to this locus.
+
+Since the singular locus has codimension at least four, the extension theorem for differential forms implies that the symplectic form extends to a regular two-form on every resolution. Hence $(T^*X)^{\aff}$ has symplectic singularities. By \cite[Proposition~3.4]{FuLiu}, it has rational singularities and is therefore Cohen--Macaulay. Thus the local cohomology of the structure sheaf with support in the singular locus vanishes in degrees less than four. By affineness,
+\begin{equation}\label{eq:depth}
+    H^i\bigl((T^*X)^{\aff}_{\mathrm{reg}},\cO\bigr)=0
+    \qquad (i=1,2).
+\end{equation}
+
+\begin{example}
+    The affine closure of $T^*(\mathbb A^2\setminus\{0\})$ is $\mathbb A^4$, but
+    \[
+        H^1\bigl(T^*(\mathbb A^2\setminus\{0\}),\cO\bigr)\ne 0.
+    \]
+    Indeed, for the cover by $x_1\ne 0$ and $x_2\ne 0$, the \v Cech cocycle $1/(x_1x_2)$ is not a coboundary. In every Laurent monomial of a coboundary at least one exponent of $x_1,x_2$ is nonnegative.
+\end{example}
+
+Since the projection $\pi\colon T^*X\to X$ is affine, we have
+\[
+    H^1(T^*X,\cO)=\bigoplus_{m\geq 0}H^1(X,\Sym^m T_X).
+\]
+This is a graded $\C[T^*X]$-module. For $f\in\C[T^*X]$, the Hamiltonian vector field $H_f=\{f,-\}$ acts on it by differentiation of \v Cech cocycles. We use the convention $\{p_i,x_j\}=\delta_{ij}$ in cotangent coordinates $(x_i,p_i)$.
+
+Let $\cD_X^{\leq m}$ be the sheaf of differential operators of order at most $m$ and $\sigma_m\colon\cD_X^{\leq m}\to\Sym^m T_X$ the symbol of order $m$. We set $\cD_X^{\leq m}=\Sym^m T_X=0$ for $m<0$. To lift a symbol of degree $m$, consider the exact sequences
+\begin{equation}\label{eq:order}
+    0\longrightarrow\Sym^{m-r}T_X\longrightarrow
+    \cD_X^{\leq m}/\cD_X^{\leq m-r-1}\longrightarrow
+    \cD_X^{\leq m}/\cD_X^{\leq m-r}\longrightarrow 0
+\end{equation}
+for $r\geq 1$. Only the first $m$ steps are nontrivial.
+
+\begin{lemma}\label{lem:obstruction}
+    Let $r\geq 1$. Suppose that \eqref{eq:order} is exact on global sections for all $m\geq 0$ at steps $1,\ldots,r-1$. Then the connecting maps at step $r$ factor through the principal symbol and define a derivation
+    \[
+        \delta_r\colon\C[T^*X]\longrightarrow H^1(T^*X,\cO)
+    \]
+    of degree $-r$. Moreover, for $f,g\in\C[T^*X]$ we have
+    \begin{equation}\label{eq:poisson}
+        \delta_r\{f,g\}=H_f\delta_r(g)-H_g\delta_r(f).
+    \end{equation}
+\end{lemma}
+
+\begin{proof}
+    Let $f\in H^0(X,\Sym^m T_X)$. By assumption, $f$ lifts to a global section of $\cD_X^{\leq m}/\cD_X^{\leq m-r}$. Two such lifts differ by a section of $\cD_X^{\leq m-1}/\cD_X^{\leq m-r}$. If $m=0$ or $r=1$, the difference is zero. Otherwise it lifts to a section of $\cD_X^{\leq m-1}/\cD_X^{\leq m-r-1}$ by \eqref{eq:order} for $(m-1,r-1)$. Thus the connecting class depends only on $f$.
+
+    On an affine open cover of $X$, let $D_i$ represent a lift of $f$. Then
+    \[
+        \delta_r(f)=\bigl[\sigma_{m-r}(D_j-D_i)\bigr]\in H^1(X,\Sym^{m-r}T_X).
+    \]
+    For $g\in H^0(X,\Sym^\ell T_X)$ choose local representatives $B_i$ in the same way. The products $D_iB_i$ and the commutators $[D_i,B_i]$ represent lifts of $fg$ and $\{f,g\}$, respectively. We have
+    \begin{align*}
+        D_jB_j-D_iB_i&=(D_j-D_i)B_j+D_i(B_j-B_i),\\
+        [D_j,B_j]-[D_i,B_i]&=[D_j-D_i,B_j]+[D_i,B_j-B_i].
+    \end{align*}
+    Taking symbols of orders $m+\ell-r$ and $m+\ell-r-1$, respectively, we obtain the Leibniz rule and \eqref{eq:poisson}.
+\end{proof}
+
+\begin{lemma}\label{lem:first}
+    For $m\geq 1$, every global section of $\Sym^m T_X$ lifts to a global section of $\cD_X^{\leq m}/\cD_X^{\leq m-2}$.
+\end{lemma}
+
+\begin{proof}
+    Let $f\in H^0(X,\Sym^m T_X)$. Choose local lifts $D_i$ on an affine cover trivializing the canonical bundle $K_X$. Let $\nu_i$ be local generators of $K_X$ and write $\nu_j=g_{ij}\nu_i$. Formal transposition with respect to $\nu_i$ is the anti-involution $t_i$ fixing functions and sending a vector field $v$ to $-v-\operatorname{div}_{\nu_i}v$, where $\mathcal L_v\nu_i=(\operatorname{div}_{\nu_i}v)\nu_i$.
+
+    Since transposition acts by $(-1)^m$ on symbols of order $m$, the operators $(-1)^mD_i^{t_i}$ also lift $f$. On overlaps we have $D^{t_j}=g_{ij}^{-1}D^{t_i}g_{ij}$. Hence
+    \[
+        (-1)^m\sigma_{m-1}(D_j^{t_j}-D_i^{t_i})
+        =-\sigma_{m-1}(D_j-D_i)+\frac{H_f(g_{ij})}{g_{ij}}.
+    \]
+    Both families of lifts represent the same connecting class. Thus
+    \[
+        2\delta_1(f)=\left[\frac{H_f(g_{ij})}{g_{ij}}\right]\in H^1(T^*X,\cO),
+    \]
+    where we pull back $g_{ij}$ by $\pi$.
+
+    The class on the right is the image of $\pi^*K_X$ under the map on $H^1$ induced by $\cO^*\to\cO$, $g\mapsto H_f(g)/g$. The line bundle $\pi^*K_X$ extends to $(T^*X)^{\aff}_{\mathrm{reg}}$ by taking the closure of a divisor representing it. The vector field $H_f$ extends as well. So the class comes from $H^1((T^*X)^{\aff}_{\mathrm{reg}},\cO)$, which vanishes by \eqref{eq:depth}.
+\end{proof}
+
+\begin{lemma}\label{lem:euler}
+    Every homogeneous Poisson derivation
+    \[
+        \C[T^*X]\longrightarrow H^1(T^*X,\cO)
+    \]
+    of degree at most $-2$ vanishes.
+\end{lemma}
+
+\begin{proof}
+    Let $\delta$ be such a derivation of degree $-r$. Since $j_*\cO_{T^*X}$ is the structure sheaf of the smooth locus, the Leray spectral sequence and \eqref{eq:depth} yield an isomorphism
+    \[
+        H^1(T^*X,\cO)\simeq H^0\bigl((T^*X)^{\aff}_{\mathrm{reg}},R^1j_*\cO_{T^*X}\bigr).
+    \]
+    The sheaf $R^1j_*\cO_{T^*X}$ is quasi-coherent since $j$ is a quasi-compact open immersion. Its sections on an affine open subset $B$ of the smooth locus are $H^1(B\cap T^*X,\cO)$. Thus local vector fields act on this sheaf by differentiating cocycles. The action is linear over regular functions in the vector field and satisfies the Leibniz rule in the section.
+
+    By the universal property of K\"ahler differentials, $\delta$ induces a morphism from the cotangent sheaf of the smooth locus to $R^1j_*\cO_{T^*X}$. The symplectic form identifies $df$ with $H_f$. Thus we obtain a one-form $\alpha$ on the smooth locus with values in $R^1j_*\cO_{T^*X}$ such that $\alpha(H_f)=\delta(f)$.
+
+    For local vector fields $v,w$ we have
+    \begin{equation}\label{eq:closed}
+        v\alpha(w)-w\alpha(v)=\alpha([v,w]).
+    \end{equation}
+    Indeed, the difference of the two sides is bilinear over regular functions. Since the smooth locus is open in $\Spec\C[T^*X]$, the fields $H_f$ for homogeneous $f\in\C[T^*X]$ generate its tangent sheaf. For $v=H_f$ and $w=H_g$ the identity follows from $[H_f,H_g]=H_{\{f,g\}}$ and the Poisson derivation rule \eqref{eq:poisson}.
+
+    Let $E$ be the Euler vector field induced by dilation along the cotangent fibers. If $f$ has degree $m$, then $[E,H_f]=(m-1)H_f$ and $E\delta(f)=(m-r)\delta(f)$. By \eqref{eq:closed},
+    \[
+        H_f\bigl(\alpha(E)\bigr)=E\delta(f)-\alpha([E,H_f])=(1-r)\alpha(H_f).
+    \]
+    By linearity, $v(\alpha(E))=(1-r)\alpha(v)$ for every local vector field $v$. Taking $v=E$, we see that $\alpha(E)$ has degree $1-r<0$ in $H^1(T^*X,\cO)$. This group is concentrated in nonnegative degrees. So $\alpha(E)=0$, hence $\alpha=0$ and $\delta=0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:criterion}]
+    We prove by induction on $r$ that \eqref{eq:order} is exact on global sections for all $m$. By Lemma~\ref{lem:obstruction} it suffices to show that $\delta_r=0$. This follows from Lemma~\ref{lem:first} for $r=1$ and Lemma~\ref{lem:euler} for $r\geq 2$. Thus every global section of $\Sym^m T_X=\cD_X^{\leq m}/\cD_X^{\leq m-1}$ lifts in $m$ steps to a global section of $\cD_X^{\leq m}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+    By \cite[Theorem~1.2]{FuLiu}, $\C[T^*(G/H)]$ is finitely generated. The result follows from Theorems~\ref{thm:codim} and~\ref{thm:criterion}.
+\end{proof}
+
+\section{The order and PBW filtrations}\label{sec:minimal}
+
+Let $G$ be a connected simple group and $P$ a maximal parabolic subgroup with abelian nilradical $\nP$. Assume that $G/P$ is not a projective space. Fix a Levi subgroup $L$ of $P$ and let $P^-$ be the opposite parabolic subgroup with respect to $L$. Then
+\[
+    \g=\nP\oplus\lalg\oplus\nPop,\qquad
+    \mathfrak p^-=\lalg\oplus\nPop.
+\]
+Choose a Borel subgroup of $P$ containing a maximal torus of $L$. Let $e\in\nP$ be a highest root vector and $\Omin=G\cdot e$ the minimal nonzero nilpotent orbit in $\g$.
+
+Fu and Liu proved that $(T^*(L\cdot e))^{\aff}\simeq\overline{\Omin}$ \cite[Theorem~1.4]{FuLiu}. We recover this isomorphism from principal symbols and compare the two filtrations on $D(L\cdot e)$ in \cite[Remark~4.3]{FuLiu}.
+
+Let $E$ be the Euler vector field on the punctured cone $L\cdot e$. An operator $D$ has weight $k$ if $[E,D]=kD$. Give $\nPop$, $\lalg$ and $\nP$ weights $1$, $0$ and $-1$, respectively. These weights define a grading on $U(\g)$.
+
+Consider Goncharov's homomorphism
+\[
+    \psi\colon U(\g)\longrightarrow D(L\cdot e)
+\]
+as in \cite{Goncharov} and \cite[Theorem~3.3 and Remarks~3.4(a),(b)]{LSS}. Here we restrict the operators on $\overline{L\cdot e}$ to $L\cdot e$. If $a\in\g$ has weight $k$, then $\psi(a)$ has weight $k$ and order at most $1-k$.
+
+For $a\in\g$, let $\ell_a=\kappa(-,a)$, where $\kappa$ is the Killing form. We normalize $\psi$ so that $y\in\nPop$ acts by multiplication by $\ell_y$ on $L\cdot e$. Indeed, the Fourier transform in \cite[Sections~2.2--2.4]{LSS} yields these operators up to a common nonzero scalar. We absorb it by rescaling the two nilradicals by reciprocal scalars.
+
+\begin{proposition}\label{prop:minimal}
+    The map
+    \begin{equation}\label{eq:orbit}
+        \begin{aligned}
+            \Phi\colon T^*(L\cdot e)&\xrightarrow{\ \sim\ }\Omin\setminus\mathfrak p^-,\\
+            (x,d\ell_y|_x)&\longmapsto\Ad(\exp y)x
+            =x+[y,x]+\tfrac12[y,[y,x]]
+        \end{aligned}
+    \end{equation}
+    is a Poisson isomorphism. Here $x\in L\cdot e$, $y\in\nPop$ and $d\ell_y|_x$ denotes the restriction of $\ell_y$ to $T_x(L\cdot e)$. The complement $\Omin\cap\mathfrak p^-$ has codimension at least two in $\Omin$. For $a\in\g$ of weight $k$ we have
+    \[
+        \Phi^*\ell_a=\sigma_{1-k}(\psi(a)).
+    \]
+\end{proposition}
+
+\begin{proof}
+    First define $\Phi\colon T^*(L\cdot e)\to\g$ by the last identity on each weight space of $\g$. This is possible since $\kappa$ is nondegenerate. Let $a,b\in\g$ have weights $k,j$, respectively. If $k+j\leq 1$, taking the symbol of order $1-k-j$ in $[\psi(a),\psi(b)]=\psi([a,b])$, we obtain
+    \[
+        \{\Phi^*\ell_a,\Phi^*\ell_b\}=\Phi^*\ell_{[a,b]}.
+    \]
+    If $k+j=2$, then $a,b\in\nPop$ and both sides vanish. Thus $\Phi$ is Poisson for the Lie--Poisson bracket on $\g$.
+
+    For $y\in\nPop$, $\Phi^*\ell_y$ is the pullback of $\ell_y$ from the base. Since the symbols of positive degree vanish on the zero section, $\Phi(x,0)=x$. The vector field $-H_{\ell_y}$ translates the fiber at $x$ in the direction $d\ell_y|_x$. Hence
+    \begin{align*}
+        \ell_a\bigl(\Phi(x,d\ell_y|_x)\bigr)
+        &=\bigl(\exp(-H_{\ell_y})\Phi^*\ell_a\bigr)(x,0)\\
+        &=\kappa\bigl(x,\exp(-\ad y)a\bigr)
+        =\kappa\bigl(\Ad(\exp y)x,a\bigr).
+    \end{align*}
+    The series terminate since $H_{\ell_y}$ lowers the fiber degree and $\ad y$ is nilpotent. Since $\kappa$ pairs $\nP$ and $\nPop$ perfectly, every cotangent vector at $x$ has the form $d\ell_y|_x$. This proves \eqref{eq:orbit} and its independence of the choice of $y$.
+
+    By \eqref{eq:orbit}, the $\nP$-component of $\Phi(x,\xi)$ is $x$. For $\xi=d\ell_y|_x$, the $\lalg$-component satisfies
+    \[
+        \kappa([y,x],a)=-\xi([a,x])\qquad(a\in\lalg).
+    \]
+    Since $L$ acts transitively on $L\cdot e$, the infinitesimal action $\lalg\otimes\cO_{L\cdot e}\to T_{L\cdot e}$ is surjective. The negative of its dual identifies $T^*(L\cdot e)$ with a closed subbundle of $(L\cdot e)\times\lalg$. The image of $\Phi$ is the graph of the $\nPop$-component over this subbundle. Thus $\Phi$ is a closed immersion into $(L\cdot e)\times\lalg\times\nPop$.
+
+    The image is $\exp(\nPop)L\cdot e$. It is dense in $\Omin$ since $\exp(\nPop)P$ is dense in $G$ and the unipotent radical of $P$ fixes $e$. Hence the projection of $\Omin$ to $\nP$ lies in $\overline{L\cdot e}=(L\cdot e)\cup\{0\}$ \cite[Section~3.2]{LSS}. Thus the image is closed and dense in $\Omin\setminus\mathfrak p^-$, hence equals this open subset. The codimension estimate follows from \cite[Theorem~4.7]{LSS}.
+\end{proof}
+
+Since $\overline{\Omin}$ is a normal highest weight cone \cite[Theorem~3]{VinbergPopov} and the vertex has codimension at least two, Proposition~\ref{prop:minimal} induces a Poisson isomorphism
+\begin{equation}\label{eq:affine-orbit}
+    \Phi^*\colon\C[\overline{\Omin}]\xrightarrow{\ \sim\ }\C[T^*(L\cdot e)].
+\end{equation}
+
+Dilation along the cotangent fibers commutes with the cotangent lift of scalar multiplication on $L\cdot e$. For $t\in\C^*$ we identify $T_{tx}(L\cdot e)=T_x(L\cdot e)$ inside $\nP$. By \eqref{eq:orbit}, for $\xi=d\ell_y|_x$ we have
+\begin{align*}
+    \Phi(x,t\xi)&=x+t[y,x]+\tfrac{t^2}{2}[y,[y,x]],\\
+    \Phi(tx,t^{-1}\xi)&=tx+[y,x]+\tfrac{1}{2t}[y,[y,x]].
+\end{align*}
+In particular, $\Phi(tx,\xi)=t\Phi(x,\xi)$. Thus under \eqref{eq:affine-orbit} a function of fiber degree $m$ and Euler weight $k$ corresponds to a homogeneous polynomial function of degree $m+k$.
+
+\begin{theorem}
+    Goncharov's homomorphism $\psi\colon U(\g)\to D(L\cdot e)$ is surjective. For $d\geq 0$ and $k\in\mathbb Z$, the weight-$k$ subspace of the $d$-th term of the PBW filtration satisfies
+    \[
+        \psi\bigl((F_d^{\mathrm{PBW}}U(\g))_k\bigr)
+        =\{D\in D(L\cdot e)\mid [E,D]=kD,\ \ord D\leq d-k\},
+    \]
+    where $E$ is the Euler vector field on $L\cdot e$. In particular, for a nonzero operator $D$ of Euler weight $k$, the least PBW degree of a preimage of $D$ is $\ord D+k$.
+\end{theorem}
+
+\begin{proof}
+    A product of $s$ weight vectors in $\g$ of total weight $k$ acts by an operator of weight $k$ and order at most $s-k$. This proves one inclusion.
+
+    Conversely, let $D\in D(L\cdot e)$ be a nonzero operator of weight $k$ and order $m\leq d-k$. By \eqref{eq:affine-orbit}, its symbol $\sigma_m(D)$ is a polynomial in the $\Phi^*\ell_a$ for weight vectors $a\in\g$. Take the component of bidegree $(m,k)$. Since $\Phi^*\ell_a$ has bidegree $(1-j,j)$ for $a$ of weight $j$, each monomial has exactly $m+k$ factors. In particular, $0\leq m+k\leq d$.
+
+    Replace the factors $\Phi^*\ell_a$ by $\psi(a)$ in any fixed order. By Proposition~\ref{prop:minimal}, the resulting operator belongs to $\psi((F_{m+k}^{\mathrm{PBW}}U(\g))_k)$ and has symbol $\sigma_m(D)$. Subtracting it from $D$ lowers the order. Induction on $m$ proves the reverse inclusion.
+
+    The action of $\C^*$ on operators of bounded order is rational. Thus every operator is a finite sum of weight vectors and $\psi$ is surjective. Since $\psi$ preserves weights, the least PBW degree of a preimage of $D$ is $m+k$.
+\end{proof}
+
+\Needspace{8\baselineskip}
+\begin{remark}
+    This recovers the surjectivity in \cite[Remark~3.2(vi) and Theorem~5.2]{LSS}. The same substitution lifts every bihomogeneous element of $\C[T^*(L\cdot e)]$ to a differential operator on $L\cdot e$. Both associated graded Poisson algebras identify with $\C[\overline{\Omin}]$. More precisely, for the PBW filtration induced by $\psi$ we have
+    \[
+        \bigl(\gr_{\ord}D(L\cdot e)\bigr)_{m,k}
+        \simeq\bigl(\gr_{\mathrm{PBW}}D(L\cdot e)\bigr)_{m+k,k}.
+    \]
+    The degree-zero parts for the order and PBW gradings are $\C[L\cdot e]$ and $\C$, respectively.
+\end{remark}
+
+\begin{example}
+    For $G/P=E_6/P_1$, the orbit $L\cdot e$ is the cone of nonzero pure spinors in a half-spin representation of $\mathrm{Spin}_{10}$ \cite[Table~2]{FuLiu}. Complete $e$ to an $\mathfrak{sl}_2$-triple $(e,h,f)$ with $f\in\nPop$. Since $\psi(f)$ is multiplication by $\ell_f$, we have
+    \[
+        [[\psi(e),\ell_f],\ell_f]=\psi([[e,f],f])=-2\ell_f.
+    \]
+    The left hand side is multiplication by $2\sigma_2(\psi(e))(x,d\ell_f|_x)$. Thus $\sigma_2(\psi(e))(x,d\ell_f|_x)=-\ell_f(x)$, which is nonzero at $x=e$. So $\psi(e)$ has order two, Euler weight $-1$ and PBW degree one.
+
+    Let $U_{P_{(2,2)}}$ be the unipotent radical of the standard parabolic subgroup of type $(2,2)$ in $\mathrm{SL}_4$. By \cite[Lemma~3.1 and the proof of Theorem~3.2]{Jia}, $\mathrm{SL}_4/U_{P_{(2,2)}}$ is open in $L\cdot e$ with complement of codimension at least two. By Hartogs' theorem and \eqref{eq:affine-orbit}, we have Poisson isomorphisms
+    \[
+        \bigl(T^*(\mathrm{SL}_4/U_{P_{(2,2)}})\bigr)^{\aff}
+        \simeq\bigl(T^*(L\cdot e)\bigr)^{\aff}
+        \simeq\overline{\Omin^{E_6}}.
+    \]
+\end{example}
+
+\begin{example}
+    For $G=\mathrm{SL}_3$ and $G/P=\mathbb P^2$, we have $L\cdot e\simeq\mathbb A^2\setminus\{0\}$. Then $(T^*(L\cdot e))^{\aff}\simeq\mathbb A^4$, whereas $\overline{\Omin}\subset\mathfrak{sl}_3$ is singular at the vertex. In this case $\Omin\cap\mathfrak p^-$ has codimension one in $\Omin$ \cite[Proposition~4.8]{LSS}.
+\end{example}
+
+\Needspace{15\baselineskip}
+\begin{thebibliography}{Nam01}
+\raggedright
+\setlength{\itemsep}{2pt plus 1pt minus 1pt}
+\setlength{\parsep}{0pt}
+
+\bibitem[FL26]{FuLiu}
+B. Fu and J. Liu, \emph{The affine closure of cotangent bundles of horospherical spaces}, \href{https://arxiv.org/abs/2502.06383v3}{arXiv:2502.06383v3}, 2026.
+
+\bibitem[GR15]{GR}
+V. Ginzburg and S. Riche, \emph{Differential operators on $G/U$ and the affine Grassmannian}, J. Inst. Math. Jussieu \textbf{14} (2015), 493--575.
+
+\bibitem[Gon82]{Goncharov}
+A. B. Goncharov, \emph{Constructions of the Weil representations of certain simple Lie algebras}, Funct. Anal. Appl. \textbf{16} (1982), 133--135.
+
+\bibitem[Hsu26]{Hsu}
+C.-H. Hsu, \emph{Weyl algebras on Braverman--Kazhdan spaces}, \href{https://arxiv.org/abs/2606.01206v1}{arXiv:2606.01206v1}, 2026.
+
+\bibitem[Jia25]{Jia}
+B. Jia, \emph{Minimal nilpotent orbits of type $D$ and $E$}, \href{https://arxiv.org/abs/2501.12406}{arXiv:2501.12406}, 2025.
+
+\bibitem[Kal06]{Kaledin}
+D. Kaledin, \emph{Symplectic singularities from the Poisson point of view}, J. Reine Angew. Math. \textbf{600} (2006), 135--156.
+
+\bibitem[LSS88]{LSS}
+T. Levasseur, S. P. Smith and J. T. Stafford, \emph{The minimal nilpotent orbit, the Joseph ideal, and differential operators}, J. Algebra \textbf{116} (1988), 480--501.
+
+\bibitem[Nam01]{Nam}
+Y. Namikawa, \emph{A note on symplectic singularities}, \href{https://arxiv.org/abs/math/0101028}{arXiv:math/0101028}, 2001.
+
+\bibitem[VP72]{VinbergPopov}
+E. B. Vinberg and V. L. Popov, \emph{On a class of quasihomogeneous affine varieties}, Math. USSR-Izv. \textbf{6} (1972), 743--758.
+
+\end{thebibliography}
+\end{document}
