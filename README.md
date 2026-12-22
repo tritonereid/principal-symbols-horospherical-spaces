@@ -16,7 +16,7 @@ Communicated and edited by **Boming Jia**
 ## Abstract
 
 We prove that the principal symbol map
-$\operatorname{gr}_{\mathrm{ord}}D(X)\to\mathbb C[T^*X]$ is surjective for every
+$\mathrm{gr}_{\mathrm{ord}}\,D(X)\to\mathbb C[T^*X]$ is surjective for every
 quasi-affine horospherical space $X=G/H$ of a connected complex semisimple group
 $G$. It is therefore an isomorphism of graded Poisson algebras.
 
